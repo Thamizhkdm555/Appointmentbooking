@@ -1,0 +1,73 @@
+import '../models/doctor_model.dart';
+
+List<Doctor> mockDoctors = [
+  Doctor(
+    id: '1',
+    name: 'Dr. S. Thanikachalam',
+    specialty: 'Cardiology',
+    experience: '30 Years',
+    imageUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b1a8?auto=format&fit=crop&q=80&w=200&h=200',
+    rating: 4.9,
+    reviewsCount: 420,
+  ),
+  Doctor(
+    id: '2',
+    name: 'Dr. J.S.N. Murthy',
+    specialty: 'Cardiology',
+    experience: '25 Years',
+    imageUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=200&h=200',
+    rating: 4.8,
+    reviewsCount: 380,
+  ),
+  Doctor(
+    id: '3',
+    name: 'Dr. Srilatha',
+    specialty: 'Nephrology',
+    experience: '18 Years',
+    imageUrl: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=200&h=200',
+    rating: 4.8,
+    reviewsCount: 247,
+  ),
+  Doctor(
+    id: '4',
+    name: 'Dr. Karthikeyan',
+    specialty: 'Neurology',
+    experience: '22 Years',
+    imageUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=200&h=200',
+    rating: 4.9,
+    reviewsCount: 310,
+  ),
+  Doctor(
+    id: '5',
+    name: 'Dr. Priya Menon',
+    specialty: 'Orthopedics',
+    experience: '15 Years',
+    imageUrl: 'https://images.unsplash.com/photo-1559839734-2b71f153678e?auto=format&fit=crop&q=80&w=200&h=200',
+    rating: 4.7,
+    reviewsCount: 195,
+  ),
+  Doctor(
+    id: '6',
+    name: 'Dr. Rajesh Kumar',
+    specialty: 'Dermatology',
+    experience: '12 Years',
+    imageUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b1a8?auto=format&fit=crop&q=80&w=200&h=200',
+    rating: 4.6,
+    reviewsCount: 168,
+  ),
+];
+
+List<TimeSlot> mockTimeSlots = [
+  TimeSlot(time: '09:00 AM', isBooked: false),
+  TimeSlot(time: '09:30 AM', isBooked: false),
+  TimeSlot(time: '10:00 AM', isBooked: true),
+  TimeSlot(time: '10:30 AM', isBooked: false),
+  TimeSlot(time: '11:00 AM', isBooked: false),
+  TimeSlot(time: '11:30 AM', isBooked: true),
+  TimeSlot(time: '02:00 PM', isBooked: false),
+  TimeSlot(time: '02:30 PM', isBooked: false),
+  TimeSlot(time: '03:00 PM', isBooked: false),
+  TimeSlot(time: '03:30 PM', isBooked: true),
+  TimeSlot(time: '04:00 PM', isBooked: false),
+  TimeSlot(time: '04:30 PM', isBooked: false),
+];

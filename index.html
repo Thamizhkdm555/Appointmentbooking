@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRMC — Sri Ramachandra Medical Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --charcoal: #0a0a0f;
+      --white: #f0f0f0;
+      --neon: #00d4ff;
+      --neon-dim: rgba(0, 212, 255, 0.15);
+      --pink: #ff3c78;
+      --teal: #00e6b0;
+      --purple: #7b2fff;
+      --orange: #ff8a2b;
+    }
+
+    html {
+      scroll-behavior: auto;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--charcoal);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* Smooth scroll container */
+    .scroll-container {
+      position: relative;
+      width: 100%;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    /* Abstract gradient blobs inspired by the reference */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.7;
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+      top: 15%; left: 10%;
+    }
+    .blob-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+      top: 5%; right: 15%;
+    }
+    .blob-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+      bottom: 15%; left: 35%;
+    }
+    .blob-4 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, var(--orange) 0%, transparent 70%);
+      top: 35%; right: 5%;
+    }
+    .blob-5 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, var(--neon) 0%, transparent 70%);
+      bottom: 10%; right: 25%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      will-change: transform;
+    }
+
+    .hero-tagline {
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: rgba(240,240,240,0.6);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 10vw, 140px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title .outline {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+
+    .hero-title .neon-accent {
+      color: var(--neon);
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 1.5vw, 18px);
+      font-weight: 400;
+      color: rgba(240,240,240,0.5);
+      margin-top: 30px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-cta {
+      margin-top: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 36px;
+      background: transparent;
+      border: 1px solid rgba(240,240,240,0.2);
+      border-radius: 50px;
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    .hero-cta:hover {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: var(--charcoal);
+    }
+
+    .hero-cta .arrow {
+      font-size: 18px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-cta:hover .arrow {
+      transform: translateX(6px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.4;
+      animation: pulse-hint 2s ease-in-out infinite;
+    }
+
+    .scroll-hint span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--white), transparent);
+      animation: scroll-line-anim 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-line-anim {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes pulse-hint {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 50px;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav.scrolled {
+      padding: 18px 50px;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo .dot {
+      width: 8px; height: 8px;
+      background: var(--neon);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(240,240,240,0.5);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon);
+    }
+
+    .nav-contact {
+      padding: 10px 24px;
+      border: 1px solid rgba(240,240,240,0.2);
+      border-radius: 50px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-contact:hover {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: var(--charcoal);
+    }
+
+    /* ===== SECTION: DEPARTMENTS ===== */
+    .section {
+      position: relative;
+      padding: 160px 50px;
+      overflow: hidden;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 30px;
+    }
+
+    .dept-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .dept-list {
+      list-style: none;
+    }
+
+    .dept-item {
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(240,240,240,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: default;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .dept-item:hover {
+      padding-left: 20px;
+    }
+
+    .dept-item:hover .dept-name {
+      color: var(--neon);
+      -webkit-text-stroke: 0;
+    }
+
+    .dept-name {
+      font-size: clamp(36px, 6vw, 100px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      -webkit-text-stroke: 1.5px rgba(240,240,240,0.3);
+      color: transparent;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      line-height: 1.1;
+    }
+
+    .dept-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(240,240,240,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== PARALLAX BACKGROUND SHAPES ===== */
+    .parallax-shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .shape-ring {
+      border: 2px solid rgba(0, 212, 255, 0.1);
+      background: transparent;
+    }
+
+    .shape-dot {
+      background: var(--neon);
+      opacity: 0.15;
+    }
+
+    /* ===== DOCTORS SECTION ===== */
+    .doctors-section {
+      padding: 160px 50px 200px;
+      position: relative;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .doctor-card {
+      background: rgba(240,240,240,0.03);
+      padding: 48px 36px;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+      transition: background 0.4s;
+    }
+
+    .doctor-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--neon), var(--teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .doctor-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .doctor-card:hover {
+      background: rgba(240,240,240,0.06);
+    }
+
+    .doctor-dept {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 20px;
+    }
+
+    .doctor-name {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .doctor-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(240,240,240,0.4);
+      line-height: 1.6;
+    }
+
+    .doctor-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+
+    /* ===== STATS ===== */
+    .stats-section {
+      padding: 120px 50px;
+      position: relative;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 80px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 20%; height: 60%;
+      width: 1px;
+      background: rgba(240,240,240,0.06);
+    }
+
+    .stat-item:last-child::after { display: none; }
+
+    .stat-number {
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--neon);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,240,240,0.35);
+      margin-top: 16px;
+    }
+
+    /* ===== ABOUT / MISSION ===== */
+    .about-section {
+      padding: 200px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 80vh;
+    }
+
+    .about-content {
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .about-heading {
+      font-size: clamp(32px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .about-heading strong {
+      font-weight: 900;
+      color: var(--neon);
+    }
+
+    .about-sub {
+      margin-top: 40px;
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(240,240,240,0.4);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 80px 50px 40px;
+      border-top: 1px solid rgba(240,240,240,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .footer-brand {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(240,240,240,0.25);
+      margin-top: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(240,240,240,0.35);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--neon); }
+
+    /* ===== REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .section { padding: 100px 24px; }
+      .doctors-section { padding: 100px 24px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2)::after { display: none; }
+      .hero { padding: 0 24px; }
+      .footer { flex-direction: column; gap: 30px; align-items: flex-start; }
+      .about-section { padding: 120px 24px; }
+      .stats-section { padding: 80px 24px; }
+      .nav { padding: 20px 24px; }
+      .doctors-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .dept-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="dot"></span> SRMC
+    </div>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0)">Departments</a></li>
+      <li><a href="javascript:void(0)">Specialists</a></li>
+      <li><a href="javascript:void(0)">About</a></li>
+    </ul>
+    <a href="javascript:void(0)" class="nav-contact">
+      <span>☺</span> Work With Us
+    </a>
+  </nav>
+
+  <div class="scroll-container" id="scrollContainer">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-layer" id="heroBgLayer">
+        <div class="blob blob-1" data-parallax-speed="0.15"></div>
+        <div class="blob blob-2" data-parallax-speed="0.1"></div>
+        <div class="blob blob-3" data-parallax-speed="0.2"></div>
+        <div class="blob blob-4" data-parallax-speed="0.12"></div>
+        <div class="blob blob-5" data-parallax-speed="0.18"></div>
+      </div>
+      <div class="hero-content" id="heroContent">
+        <p class="hero-tagline">Purposefully precise. Simply extraordinary.</p>
+        <h1 class="hero-title">
+          <span class="outline">Яeverse</span><br>
+          <span class="neon-accent">Healing</span><span style="font-size:0.4em;vertical-align:super;opacity:0.5">©</span>
+        </h1>
+        <p class="hero-sub">Sri Ramachandra Medical Centre — World-Class Healthcare</p>
+        <a href="javascript:void(0)" class="hero-cta">
+          Explore Departments <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section section">
+      <div class="section-label reveal">In Numbers</div>
+      <div class="stats-grid">
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number" data-count="40">0</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number" data-count="64">0</div>
+          <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number" data-count="2800">0</div>
+          <div class="stat-label">Beds Capacity</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-4">
+          <div class="stat-number" data-count="1500">0</div>
+          <div class="stat-label">Specialists</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section class="dept-section section" id="deptSection">
+      <!-- Parallax background shapes -->
+      <div class="parallax-shape shape-ring" style="width:300px;height:300px;top:10%;right:-50px;" data-parallax-speed="0.2"></div>
+      <div class="parallax-shape shape-ring" style="width:180px;height:180px;bottom:20%;left:-40px;" data-parallax-speed="0.35"></div>
+      <div class="parallax-shape shape-dot" style="width:12px;height:12px;top:30%;right:20%;" data-parallax-speed="0.5"></div>
+      <div class="parallax-shape shape-dot" style="width:8px;height:8px;top:60%;left:15%;" data-parallax-speed="0.45"></div>
+
+      <div class="section-label reveal">Centres of Excellence</div>
+      <ul class="dept-list">
+        <li class="dept-item reveal reveal-delay-1" data-parallax-speed="1.0">
+          <span class="dept-name">Cardiology</span>
+          <span class="dept-num">01</span>
+        </li>
+        <li class="dept-item reveal reveal-delay-2" data-parallax-speed="1.0">
+          <span class="dept-name">Nephrology</span>
+          <span class="dept-num">02</span>
+        </li>
+        <li class="dept-item reveal reveal-delay-3" data-parallax-speed="1.0">
+          <span class="dept-name">Neurology</span>
+          <span class="dept-num">03</span>
+        </li>
+        <li class="dept-item reveal reveal-delay-4" data-parallax-speed="1.0">
+          <span class="dept-name">Orthopaedics</span>
+          <span class="dept-num">04</span>
+        </li>
+        <li class="dept-item reveal reveal-delay-5" data-parallax-speed="1.0">
+          <span class="dept-name">Oncology</span>
+          <span class="dept-num">05</span>
+        </li>
+        <li class="dept-item reveal" data-parallax-speed="1.0">
+          <span class="dept-name">Gastroenterology</span>
+          <span class="dept-num">06</span>
+        </li>
+        <li class="dept-item reveal" data-parallax-speed="1.0">
+          <span class="dept-name">Pulmonology</span>
+          <span class="dept-num">07</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- DOCTORS -->
+    <section class="doctors-section section" id="doctorsSection">
+      <div class="parallax-shape shape-ring" style="width:400px;height:400px;top:-100px;left:-100px;" data-parallax-speed="0.25"></div>
+
+      <div class="section-label reveal">Leading Specialists</div>
+      <div class="doctors-grid" id="doctorsGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section section">
+      <div class="parallax-shape shape-ring" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);" data-parallax-speed="0.15"></div>
+      <div class="about-content reveal">
+        <h2 class="about-heading">
+          Where <strong>compassion</strong> meets<br>cutting-edge <strong>medicine</strong>
+        </h2>
+        <p class="about-sub">
+          Sri Ramachandra Medical Centre has been a beacon of healthcare excellence 
+          in Chennai for over four decades, combining world-class clinical expertise 
+          with a deeply human approach to healing.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>
+        <div class="footer-brand">SRMC — Sri Ramachandra Medical Centre</div>
+        <div class="footer-copy">© 2026 All rights reserved. Porur, Chennai.</div>
+      </div>
+      <div class="footer-links">
+        <a href="javascript:void(0)">Careers</a>
+        <a href="javascript:void(0)">Research</a>
+        <a href="javascript:void(0)">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ===== DATA =====
+    const doctors = [
+      { name: 'Dr. S. Thanikachalam', dept: 'Cardiology', title: 'Senior Cardiologist & Former Vice Chancellor' },
+      { name: 'Dr. Ravi Pachamuthu', dept: 'Administration', title: 'Chancellor, SRIHER' },
+      { name: 'Dr. T.S. Chandrasekar', dept: 'Gastroenterology', title: 'Senior Consultant, Surgical Gastroenterology' },
+      { name: 'Dr. Mohan Kameswaran', dept: 'ENT & Cochlear Implants', title: 'Director, Madras ENT Research Foundation' },
+      { name: 'Dr. P. Ramakrishnan', dept: 'Nephrology', title: 'HOD & Senior Nephrologist' },
+      { name: 'Dr. Suresh Rao', dept: 'Oncology', title: 'Senior Consultant, Radiation Oncology' },
+      { name: 'Dr. V. Srinivasan', dept: 'Neurology', title: 'Head of Neurosciences' },
+      { name: 'Dr. Lakshmi Narasimhan', dept: 'Orthopaedics', title: 'Senior Consultant, Joint Replacement' },
+      { name: 'Dr. Anand Moses', dept: 'Diabetology', title: 'Director, Institute of Diabetology' },
+    ];
+
+    // Inject doctor cards
+    const grid = document.getElementById('doctorsGrid');
+    doctors.forEach((doc, i) => {
+      const initials = doc.name.replace('Dr. ', '').split(' ').map(w => w[0]).join('').slice(0, 2);
+      const card = document.createElement('div');
+      card.className = `doctor-card reveal reveal-delay-${(i % 5) + 1}`;
+      card.setAttribute('data-parallax-speed', '1.4');
+      card.innerHTML = `
+        <div class="doctor-avatar">${initials}</div>
+        <div class="doctor-dept">${doc.dept}</div>
+        <div class="doctor-name">${doc.name}</div>
+        <div class="doctor-title">${doc.title}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // ===== PARALLAX ENGINE =====
+    let scrollY = 0;
+    let targetScrollY = 0;
+    let ticking = false;
+
+    // Smooth interpolation factor
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    // Cache parallax elements
+    const parallaxElements = document.querySelectorAll('[data-parallax-speed]');
+    const blobs = document.querySelectorAll('.blob');
+    const heroContent = document.getElementById('heroContent');
+    const nav = document.getElementById('nav');
+
+    // Track scroll
+    window.addEventListener('scroll', () => {
+      targetScrollY = window.pageYOffset;
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    }, { passive: true });
+
+    function updateParallax() {
+      // Smooth approach
+      scrollY = lerp(scrollY, targetScrollY, 0.12);
+
+      // If close enough, snap
+      if (Math.abs(scrollY - targetScrollY) < 0.5) {
+        scrollY = targetScrollY;
+        ticking = false;
+      } else {
+        requestAnimationFrame(updateParallax);
+      }
+
+      const vh = window.innerHeight;
+
+      // === DEEP BACKGROUND LAYER (20% speed) ===
+      blobs.forEach(blob => {
+        const speed = parseFloat(blob.dataset.parallaxSpeed) || 0.2;
+        const yOffset = scrollY * speed;
+        blob.style.transform = `translate3d(0, ${-yOffset}px, 0)`;
+      });
+
+      // === HERO CONTENT (fades & moves up on scroll) ===
+      if (scrollY < vh) {
+        const progress = scrollY / vh;
+        const opacity = 1 - progress * 1.5;
+        const yMove = scrollY * 0.5;
+        heroContent.style.transform = `translate3d(0, ${yMove}px, 0)`;
+        heroContent.style.opacity = Math.max(0, opacity);
+      }
+
+      // === MIDDLE & FOREGROUND LAYERS ===
+      parallaxElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const elCenter = rect.top + rect.height / 2;
+        const viewCenter = vh / 2;
+        const distance = elCenter - viewCenter;
+        const speed = parseFloat(el.dataset.parallaxSpeed) || 1;
+
+        // Only apply differential parallax offset (difference from normal scroll)
+        if (speed !== 1.0) {
+          const offset = distance * (1 - speed) * 0.3;
+          el.style.transform = `translate3d(0, ${offset}px, 0)`;
+        }
+      });
+
+      // === NAV SCROLLED STATE ===
+      if (scrollY > 80) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }
+
+    // ===== INTERSECTION OBSERVER FOR REVEALS =====
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -60px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ===== ANIMATED COUNTER =====
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count);
+          animateCount(el, target);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    function animateCount(el, target) {
+      const duration = 2000;
+      const start = performance.now();
+      const ease = t => 1 - Math.pow(1 - t, 4);
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const value = Math.round(ease(progress) * target);
+        el.textContent = value.toLocaleString() + (target >= 100 ? '+' : '+');
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // ===== BLOB MOUSE INTERACTION =====
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animateBlobs() {
+      blobs.forEach((blob, i) => {
+        const factor = (i + 1) * 8;
+        const xShift = mouseX * factor;
+        const yShift = mouseY * factor;
+        const speed = parseFloat(blob.dataset.parallaxSpeed) || 0.2;
+        const scrollOffset = scrollY * speed;
+        blob.style.transform = `translate3d(${xShift}px, ${-scrollOffset + yShift}px, 0)`;
+      });
+      requestAnimationFrame(animateBlobs);
+    }
+    animateBlobs();
+
+    // Initial call
+    targetScrollY = window.pageYOffset;
+    scrollY = targetScrollY;
+    updateParallax();
+  </script>
+</body>
+</html>
